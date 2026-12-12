@@ -1,0 +1,124 @@
+{
+  "generatedAt": "2026-12-12T11:07:41.185Z",
+  "totalRuns": 10000,
+  "elapsedMs": 80439,
+  "runsPerSecond": 124,
+  "zeroCrashVerified": true,
+  "overall": {
+    "runs": 10000,
+    "wins": 6324,
+    "winRatePct": 63.24,
+    "avgFloorReached": 5.58,
+    "avgTurns": 40.58,
+    "avgScore": 5989.8,
+    "avgRulesTriggered": 90.1,
+    "maxChainObserved": 7,
+    "avgWallSlams": 22.72,
+    "avgRunesForged": 23.69,
+    "floorDeaths": {
+      "1": 1,
+      "2": 50,
+      "3": 650,
+      "4": 592,
+      "5": 867,
+      "6": 1516
+    },
+    "crashes": 0,
+    "infiniteLoops": 0,
+    "nanErrors": 0
+  },
+  "cohorts": {
+    "arc_forger_tactical": {
+      "runs": 2500,
+      "wins": 1960,
+      "winRatePct": 78.4,
+      "avgFloorReached": 5.91,
+      "avgTurns": 68.02,
+      "avgScore": 6779.5,
+      "avgRulesTriggered": 135.6,
+      "maxChainObserved": 5,
+      "avgWallSlams": 14.23,
+      "avgRunesForged": 75.73,
+      "floorDeaths": {
+        "1": 0,
+        "2": 4,
+        "3": 18,
+        "4": 34,
+        "5": 88,
+        "6": 396
+      },
+      "crashes": 0,
+      "infiniteLoops": 0,
+      "nanErrors": 0
+    },
+    "mirror_counter_tactical": {
+      "runs": 2500,
+      "wins": 1754,
+      "winRatePct": 70.16,
+      "avgFloorReached": 5.8,
+      "avgTurns": 36.86,
+      "avgScore": 6439.9,
+      "avgRulesTriggered": 56.2,
+      "maxChainObserved": 6,
+      "avgWallSlams": 10.37,
+      "avgRunesForged": 0,
+      "floorDeaths": {
+        "1": 0,
+        "2": 0,
+        "3": 38,
+        "4": 89,
+        "5": 199,
+        "6": 420
+      },
+      "crashes": 0,
+      "infiniteLoops": 0,
+      "nanErrors": 0
+    },
+    "kinetic_breaker_tactical": {
+      "runs": 2500,
+      "wins": 2150,
+      "winRatePct": 86,
+      "avgFloorReached": 5.88,
+      "avgTurns": 28.96,
+      "avgScore": 6980.3,
+      "avgRulesTriggered": 101.8,
+      "maxChainObserved": 7,
+      "avgWallSlams": 49.35,
+      "avgRunesForged": 0,
+      "floorDeaths": {
+        "1": 0,
+        "2": 2,
+        "3": 61,
+        "4": 14,
+        "5": 75,
+        "6": 198
+      },
+      "crashes": 0,
+      "infiniteLoops": 0,
+      "nanErrors": 0
+    },
+    "mixed_greedy_baseline": {
+      "runs": 2500,
+      "wins": 460,
+      "winRatePct": 18.4,
+      "avgFloorReached": 4.72,
+      "avgTurns": 28.47,
+      "avgScore": 3759.6,
+      "avgRulesTriggered": 66.8,
+      "maxChainObserved": 7,
+      "avgWallSlams": 16.92,
+      "avgRunesForged": 19.04,
+      "floorDeaths": {
+        "1": 1,
+        "2": 44,
+        "3": 533,
+        "4": 455,
+        "5": 505,
+        "6": 502
+      },
+      "crashes": 0,
+      "infiniteLoops": 0,
+      "nanErrors": 0
+    }
+  }
+}

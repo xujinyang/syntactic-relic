@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23090d14'/%3E%3Cpolygon points='32,8 54,20 54,44 32,56 10,44 10,20' fill='none' stroke='%2306d6a0' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='8' fill='%23f59e0b'/%3E%3C/svg%3E"
+    />
+    <title>词元熔炉 · SYNTACTIC RELIC — 实时规则编译 × 网格战术肉鸽</title>
+  </head>
+  <body>
+    <div id="app">
+      <!-- Top Command Bar -->
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-hex">◈</span>
+          <div>
+            <div class="brand-title">词元熔炉 <span class="brand-sub">SYNTACTIC RELIC</span></div>
+            <div class="brand-floor" id="hud-floor">第 1 / 6 层 · 初阶编译场</div>
+          </div>
+        </div>
+
+        <div class="hud-stats">
+          <div class="stat-pill hp-pill">
+            <span class="stat-label">核心生命</span>
+            <strong id="hud-hp">38 / 38</strong>
+          </div>
+          <div class="stat-pill shield-pill">
+            <span class="stat-label">护盾</span>
+            <strong id="hud-shield">0</strong>
+          </div>
+          <div class="stat-pill ap-pill">
+            <span class="stat-label">算力 AP</span>
+            <strong id="hud-ap">3 / 3</strong>
+          </div>
+          <div class="stat-pill turn-pill">
+            <span class="stat-label">回合</span>
+            <strong id="hud-turn">1</strong>
+          </div>
+          <div class="stat-pill score-pill">
+            <span class="stat-label">得分 / 最高连携</span>
+            <strong id="hud-score">0 · ×0</strong>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <button class="btn-ghost" id="btn-seed" title="当前随机种子（点击复制）">SEED</button>
+          <button class="btn-ghost" id="btn-codex" title="图鉴 (C)">图鉴</button>
+          <button class="btn-ghost" id="btn-guide" title="新手3步引导">引导</button>
+          <button class="btn-ghost" id="btn-mute" title="开关音效 (M)">🔊</button>
+          <button class="btn-ghost btn-danger-ghost" id="btn-restart" title="返回流派选择">重开</button>
+        </div>
+      </header>
+
+      <!-- Main Workspace -->
+      <main class="workspace">
+        <!-- Left/Center: 8x8 Tactical Canvas -->
+        <section class="arena-column">
+          <div class="tutorial-banner hidden" id="tutorial-banner">
+            <div class="tutorial-step-badge" id="tutorial-step-badge">引导 1/3</div>
+            <div class="tutorial-text" id="tutorial-text"></div>
+            <button class="btn-tiny" id="btn-skip-tutorial">跳过引导</button>
+          </div>
+
+          <div class="canvas-shell">
+            <canvas id="game-canvas" width="640" height="640"></canvas>
+            <div class="preview-strip" id="preview-strip">
+              悬停蓝色格查看位移与 AST 规则预览 · 悬停红框敌军查看斩击伤害与击退路径
+            </div>
+          </div>
+
+          <div class="action-bar">
+            <button class="btn-action" id="btn-focus" title="消耗 1 AP 获得 +4 护盾（每回合 1 次）">
+              🛡 凝盾聚焦 <kbd>F</kbd>
+            </button>
+            <button class="btn-action" id="btn-undo" title="回滚本回合上一步行动">
+              ↩ 撤回上步 <kbd>Z</kbd>
+            </button>
+            <button class="btn-primary btn-end-turn" id="btn-end-turn" title="结束当前行动并结算敌军预警">
+              ⚡ 结束回合 · 执行敌军意图 <kbd>Space</kbd>
+            </button>
+          </div>
+        </section>
+
+        <!-- Right: Syntax Rule Compiler & Inventory -->
+        <aside class="compiler-column">
+          <div class="panel-card">
+            <div class="panel-header">
+              <h2>⚙ 实时规则编译器 · AST</h2>
+              <span class="panel-hint" id="swap-hint">点击任意词元可与下方库存热替换</span>
+            </div>
+            <div class="rule-slots" id="rule-slots"></div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-header">
+              <h3>🧩 词元库存池</h3>
+              <span class="panel-hint" id="inv-filter-label">全部可用芯片</span>
+            </div>
+            <div class="token-inventory" id="token-inventory"></div>
+          </div>
+
+          <div class="panel-card compact-card">
+            <div class="panel-header">
+              <h3>✦ 已装配遗物</h3>
+              <span class="panel-hint" id="relic-count">0 件</span>
+            </div>
+            <div class="relic-bar" id="relic-bar"></div>
+          </div>
+
+          <div class="panel-card log-card">
+            <div class="panel-header">
+              <h3>▸ AST 编译与战况追踪</h3>
+            </div>
+            <div class="combat-log" id="combat-log"></div>
+          </div>
+        </aside>
+      </main>
+
+      <!-- Title / Archetype Modal -->
+      <div class="modal-backdrop" id="modal-title">
+        <div class="modal-card modal-wide">
+          <div class="title-hero">
+            <div class="hero-kicker">YCMA 词元燃烧 · 实时规则编译 × 网格战术肉鸽</div>
+            <h1>词元熔炉 · <span>SYNTACTIC RELIC</span></h1>
+            <p class="hero-desc">
+              在 8×8 黑曜石棋盘上拼装 <strong>[主语/触发] → [动词/行为] → [宾语/修饰]</strong> 语法规则。
+              每一次位移、斩击、格挡或撞墙都将实时编译 AST 并引爆满屏连锁反应！
+            </p>
+          </div>
+
+          <div class="archetype-grid" id="archetype-grid"></div>
+
+          <div class="seed-row">
+            <label for="input-seed">对局确定性种子：</label>
+            <input type="text" id="input-seed" value="YCMA-2026" maxlength="24" />
+            <button class="btn-ghost" id="btn-daily-seed">📅 每日种子</button>
+            <button class="btn-ghost" id="btn-rand-seed">🎲 随机</button>
+            <button class="btn-primary btn-start-run" id="btn-start-run">▶ 编译启动 · 进入第 1 层</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Post-Battle 3-Choice Reward Modal -->
+      <div class="modal-backdrop hidden" id="modal-reward">
+        <div class="modal-card modal-wide">
+          <div class="modal-head">
+            <h2 id="reward-title">✦ 层级清空 · 选择战后编译强化</h2>
+            <p id="reward-sub">进入下一层前自动恢复 +2 生命，择一强化你的语法构筑</p>
+          </div>
+          <div class="reward-grid" id="reward-grid"></div>
+        </div>
+      </div>
+
+      <!-- Codex Modal -->
+      <div class="modal-backdrop hidden" id="modal-codex">
+        <div class="modal-card modal-wide modal-scroll">
+          <div class="modal-head row-between">
+            <div>
+              <h2>📖 局内图鉴与连携词典</h2>
+              <p>36 枚语法词元 · 12 件遗物 · 7 类熵兽 · 推荐高分构筑</p>
+            </div>
+            <button class="btn-ghost" id="btn-close-codex">✕ 关闭</button>
+          </div>
+          <div class="codex-tabs" id="codex-tabs">
+            <button class="tab-btn active" data-tab="tokens">36 词元芯片</button>
+            <button class="tab-btn" data-tab="relics">12 遗物</button>
+            <button class="tab-btn" data-tab="enemies">7 敌军档案</button>
+            <button class="tab-btn" data-tab="combos">连携配方</button>
+          </div>
+          <div class="codex-body" id="codex-body"></div>
+        </div>
+      </div>
+
+      <!-- Victory / Defeat Modal -->
+      <div class="modal-backdrop hidden" id="modal-result">
+        <div class="modal-card">
+          <div class="result-header" id="result-header"></div>
+          <div class="result-stats" id="result-stats"></div>
+          <div class="result-actions">
+            <button class="btn-primary" id="btn-retry-same">↻ 同流派再战</button>
+            <button class="btn-ghost" id="btn-back-title">❖ 切换流派 / 种子</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

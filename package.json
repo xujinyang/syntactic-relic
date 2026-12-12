@@ -1,0 +1,23 @@
+{
+  "name": "ycma-syntactic-relic-starter",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "YCMA Token Burning Game Track Playable Prototype - Syntactic Relic (Rule Compiler x Grid Tactical Roguelike)",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 4174",
+    "test": "vitest run",
+    "sim": "node scripts/balance-sim.ts",
+    "verify:e2e": "node scripts/e2e-verify.mjs",
+    "test:e2e": "node scripts/e2e-verify.mjs"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@playwright/test": "^1.50.0",
+    "typescript": "^5.8.2",
+    "vite": "^6.2.0",
+    "vitest": "^3.0.7"
+  }
+}
